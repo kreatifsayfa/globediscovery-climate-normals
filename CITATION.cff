@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below. Licence: CC BY-SA 4.0."
+type: dataset
+title: "Globe Discovery travel climate dataset: monthly climate normals and weather scores for 368 travel destinations"
+authors:
+  - name: "Globe Discovery"
+    website: "https://globediscovery.com"
+version: "2026.12.20"
+abstract: "Historical daily guest nights or park visits for 89 reporting areas, linked to 117 destinations. Monthly climate averages and sightseeing weather scores for 368 destinations (4,416 destination-month rows). The dataset combines local climate tables, NASA POWER estimates and selected NOAA OISST offshore means. These are not forecasts."
+license: CC-BY-SA-4.0
+url: "https://globediscovery.com/data"
+keywords:
+  - climate
+  - weather
+  - travel
+  - tourism
+  - climate normals
+date-released: 2026-12-20

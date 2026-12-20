@@ -1,0 +1,260 @@
+{
+  "$schema": "https://datapackage.org/profiles/2.0/datapackage.json",
+  "name": "globediscovery-climate-dataset",
+  "title": "Globe Discovery travel climate dataset",
+  "description": "Monthly climate averages and 0-100 sightseeing weather scores for 368 destinations (4,416 destination-month rows). Station tables and NASA POWER estimates; sunshine hours where available. Not a forecast.",
+  "version": "2026.12.20",
+  "created": "2026-12-20T00:00:00Z",
+  "homepage": "https://globediscovery.com/data",
+  "keywords": [
+    "climate",
+    "weather",
+    "travel",
+    "tourism",
+    "climate normals",
+    "best time to visit",
+    "open data"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-SA-4.0",
+      "path": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "title": "Creative Commons Attribution-ShareAlike 4.0"
+    }
+  ],
+  "contributors": [
+    {
+      "title": "Globe Discovery",
+      "path": "https://globediscovery.com",
+      "roles": [
+        "creator",
+        "publisher"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "title": "Station and modelled Climate-Data.org tables via Wikipedia; periods vary",
+      "path": "https://en.wikipedia.org/"
+    },
+    {
+      "title": "NASA POWER daily data 2015-2024",
+      "path": "https://power.larc.nasa.gov/"
+    },
+    {
+      "title": "NOAA OISST v2.1 via NOAA PSL, 1991-2020",
+      "path": "https://psl.noaa.gov/data/gridded/data.noaa.oisst.v2.highres.html"
+    },
+    {
+      "title": "OurAirports",
+      "path": "https://ourairports.com/data/"
+    },
+    {
+      "title": "Eurostat tour_occ_nim 2023-2025",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nim/default/table?lang=en"
+    },
+    {
+      "title": "Eurostat tour_occ_nin2m 2023-2025",
+      "path": "https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nin2m/default/table?lang=en"
+    },
+    {
+      "title": "National Park Service Yellowstone National Park 2014-2018",
+      "path": "https://www.nps.gov/yell/planyourvisit/visitationstats.htm"
+    },
+    {
+      "title": "National Park Service Yosemite National Park 2010-2024",
+      "path": "https://www.nps.gov/yose/planyourvisit/visitation.htm"
+    }
+  ],
+  "resources": [
+    {
+      "name": "climate",
+      "path": "climate.csv",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "description": "One row per destination and month (368 x 12 = 4,416 rows, excluding the header).",
+      "dialect": {
+        "delimiter": ",",
+        "quoteChar": "\"",
+        "header": true
+      },
+      "schema": {
+        "fields": [
+          {
+            "name": "slug",
+            "type": "string",
+            "description": "Destination id used in URLs",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "description": "Destination name",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory name",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Europe, Asia, Middle East, Africa, North America, South America or Oceania",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "Europe",
+                "Asia",
+                "Middle East",
+                "Africa",
+                "North America",
+                "South America",
+                "Oceania"
+              ]
+            }
+          },
+          {
+            "name": "lat",
+            "type": "number",
+            "description": "Latitude (WGS84)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "lng",
+            "type": "number",
+            "description": "Longitude (WGS84)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "month",
+            "type": "integer",
+            "description": "Month, 1-12",
+            "constraints": {
+              "required": true,
+              "minimum": 1,
+              "maximum": 12
+            }
+          },
+          {
+            "name": "weather_score",
+            "type": "integer",
+            "description": "0-100 weather score (see README / globediscovery.com/methodology)",
+            "constraints": {
+              "required": true,
+              "minimum": 0,
+              "maximum": 100
+            }
+          },
+          {
+            "name": "high_c",
+            "type": "number",
+            "description": "Average daily high, degrees C",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "low_c",
+            "type": "number",
+            "description": "Average daily low, degrees C",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "rain_mm",
+            "type": "integer",
+            "description": "Average monthly precipitation, mm",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "rainy_days",
+            "type": "number",
+            "description": "Average days with precipitation (>= 1 mm or national definition)",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "sunshine_hours",
+            "type": "number",
+            "description": "Average monthly sunshine hours; empty where not published"
+          },
+          {
+            "name": "daylight_hours",
+            "type": "number",
+            "description": "Sunrise-to-sunset hours on a typical day of the month",
+            "constraints": {
+              "required": true
+            }
+          },
+          {
+            "name": "source",
+            "type": "string",
+            "description": "station = local climate table (period varies); model = Climate-Data.org via Wikipedia or NASA POWER daily data (2015-2024). See climate_source for details.",
+            "constraints": {
+              "required": true,
+              "enum": [
+                "station",
+                "model"
+              ]
+            }
+          },
+          {
+            "name": "sea_surface_c",
+            "description": "Offshore sea surface temperature in degrees C (leave missing values blank).",
+            "type": "number"
+          },
+          {
+            "name": "sea_source",
+            "description": "Offshore data source for the selected grid cell.",
+            "type": "string"
+          },
+          {
+            "name": "sea_period",
+            "description": "Sea climatology reference years.",
+            "type": "string"
+          }
+        ],
+        "primaryKey": [
+          "slug",
+          "month"
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "destinations",
+      "path": "destinations.json",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8",
+      "description": "All destinations with 12 months each, best months, climate source (station name or model), humidity, Fahrenheit values and share of days at 30 C or more. Field list in README.md. Optional visitor information and nullable visitor_demand by reporting area."
+    },
+    {
+      "path": "seasonality.json",
+      "description": "Monthly guest nights or park visits per day, 89 distinct areas and 117 destination mappings. Do not sum shared areas or treat stays as city footfall.",
+      "name": "seasonality",
+      "format": "json",
+      "mediatype": "application/json",
+      "encoding": "utf-8"
+    }
+  ]
+}
